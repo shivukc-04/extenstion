@@ -1,0 +1,6 @@
+start_time,end_time,label,confidence
+0.0,50.0,vocal_intro,0.85
+51.5,120.0,vocal_intro,0.90
+120.0,200.0,percussion_main,0.95
+200.0,250.0,unknown_noise,0.50
+202.0,300.0,fast_melody,0.88

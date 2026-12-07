@@ -1,0 +1,61 @@
+# Indian Classical Music (ICM) Concert Structure Taxonomy
+# Strictly 4 canonical categories: Alap, Bandish, Solo Percussion, Solo Instrument
+version: "3.0"
+
+taxonomy:
+  alap:
+    display_name: "Alap"
+    category_type: "macro"
+    description: "Vocal/Lead active, Percussion absent"
+    color: "#D4AF37" # Deep Gold / Amber
+    raw_mappings:
+      - "alap"
+      - "alaap"
+      - "vocal_intro"
+      - "slow_intro"
+      - "unmetered_melodic"
+
+  bandish:
+    display_name: "Bandish"
+    category_type: "macro"
+    description: "Vocal lyrics/words active WITH Percussion accompaniment"
+    color: "#4682B4" # Steel Blue
+    raw_mappings:
+      - "bandish"
+      - "gat"
+      - "composition_fixed"
+      - "vocal_bandish"
+      - "chhota_khyal"
+      - "bada_khyal"
+      - "percussion_main"
+
+  solo_percussion:
+    display_name: "Solo Percussion"
+    category_type: "macro"
+    description: "Percussion active, Vocal/Lead absent"
+    color: "#00897B" # Deep Teal
+    raw_mappings:
+      - "solo_percussion"
+      - "tabla_solo"
+      - "percussion_solo"
+      - "sawal_jawab"
+      - "layakari"
+
+  solo_instrument:
+    display_name: "Solo Instrument"
+    category_type: "macro"
+    description: "Melodic instrument solo active, Vocal & Percussion absent"
+    color: "#E65100" # Warm Amber / Orange
+    raw_mappings:
+      - "solo_instrument"
+      - "instrumental_solo"
+      - "melody_solo"
+
+  tempo_jump:
+    display_name: "2x Tempo Jump"
+    category_type: "micro"
+    description: "Sustained percussion tempo increase of approximately 2x"
+    color: "#8E44AD"
+    raw_mappings:
+      - "tempo_jump"
+      - "2x_tempo_jump"

@@ -1,0 +1,453 @@
+/* ==========================================================================
+   ICM Auto-Bookmark Extension - Dedicated Timeline Track & Segment Cards
+   Version 3.0: Non-destructive, dedicated above-scrubber bookmark track
+   ========================================================================== */
+
+/* Ensure parent container allows track and tooltips to be visible above */
+.ytp-progress-bar-container {
+  overflow: visible !important;
+}
+
+/* 1. Dedicated Bookmark Container Track directly above YouTube progress bar */
+#icm-bookmark-track {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  margin-bottom: 6px;
+  background: rgba(18, 18, 24, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 6px;
+  z-index: 45;
+  pointer-events: auto;
+  user-select: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Header badge on the left side of track */
+.icm-track-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-right: 10px;
+  padding-right: 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: "Roboto", "YouTube Noto", sans-serif;
+  max-width: 240px;
+  height: 24px;
+}
+
+.icm-track-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffb300;
+  background: rgba(255, 179, 0, 0.16);
+  border: 1px solid rgba(255, 179, 0, 0.4);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.icm-track-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* 2. Timeline area filling the rest of the horizontal track */
+.icm-timeline-area {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 3. Segment Card Blocks */
+.icm-segment-card {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  font-family: "Roboto", "YouTube Noto", sans-serif;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  transition: filter 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  z-index: 2;
+}
+
+.icm-segment-card:hover {
+  filter: brightness(1.22);
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+  z-index: 20;
+  transform: translateY(-1px);
+}
+
+/* Micro ornaments (Taan, Meend) layer cleanly with distinct elevated styling */
+.icm-segment-card.icm-type-micro {
+  top: 4px;
+  bottom: 4px;
+  z-index: 8;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.icm-segment-card.icm-type-micro:hover {
+  z-index: 25;
+  border-color: #00ffff !important;
+  box-shadow: 0 0 14px rgba(0, 255, 255, 0.9);
+}
+
+/* Real-time active playback glow */
+.icm-segment-card.icm-active-playing {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), inset 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* Text typography inside cards */
+.icm-card-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icm-card-time {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+/* Responsive card contents when block width is constrained */
+.icm-segment-card.icm-compact .icm-card-time {
+  display: none;
+}
+
+.icm-segment-card.icm-tiny .icm-card-time {
+  display: none;
+}
+
+.icm-segment-card.icm-tiny .icm-card-name {
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+/* Color Palette Specifications */
+/* ALAP: Deep Gold / Amber */
+.icm-color-alaap,
+.icm-color-alap {
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%) !important;
+}
+
+/* BANDISH: Steel Blue */
+.icm-color-bandish,
+.icm-color-gat {
+  background: linear-gradient(135deg, #2B577A 0%, #4682B4 100%) !important;
+}
+
+/* TAAN: Crimson Red */
+.icm-color-taan {
+  background: linear-gradient(135deg, #990B26 0%, #DC143C 100%) !important;
+}
+
+/* JOD: Golden Amber */
+.icm-color-jod {
+  background: linear-gradient(135deg, #D46900 0%, #FFA000 100%) !important;
+}
+
+/* JHALA: Bright Yellow-Gold */
+.icm-color-jhala {
+  background: linear-gradient(135deg, #E69500 0%, #FFB300 100%) !important;
+}
+
+/* SOLO PERCUSSION: Deep Teal */
+.icm-color-solo_percussion,
+.icm-color-tabla_solo,
+.icm-color-sawal_jawab {
+  background: linear-gradient(135deg, #00564D 0%, #00897B 100%) !important;
+}
+
+/* SOLO INSTRUMENT: Warm Amber / Terracotta */
+.icm-color-solo_instrument,
+.icm-color-melody_solo {
+  background: linear-gradient(135deg, #C25E00 0%, #E65100 100%) !important;
+}
+
+/* Sustained 2x percussion tempo jump */
+.icm-color-tempo_jump,
+.icm-color-2x_tempo_jump {
+  background: linear-gradient(135deg, #6A1B9A 0%, #AB47BC 100%) !important;
+}
+
+/* MEEND: Cyan / Sea Blue */
+.icm-color-meend {
+  background: linear-gradient(135deg, #00838F 0%, #00ACC1 100%) !important;
+}
+
+/* SARGAM: Royal Cobalt Blue */
+.icm-color-sargam {
+  background: linear-gradient(135deg, #1565C0 0%, #1E88E5 100%) !important;
+}
+
+/* TARANA: Deep Rose */
+.icm-color-tarana {
+  background: linear-gradient(135deg, #AD1457 0%, #D81B60 100%) !important;
+}
+
+/* 4. Floating Hover Tooltip (#icm-tooltip) */
+#icm-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  background: rgba(14, 14, 18, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: "Roboto", "YouTube Noto", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: none;
+  text-align: center;
+}
+
+#icm-tooltip .icm-tooltip-highlight {
+  font-weight: 700;
+  color: #ffb300;
+}
+
+#icm-tooltip .icm-tooltip-desc {
+  color: #cccccc;
+  font-style: italic;
+  font-size: 11px;
+}
+
+#icm-tooltip .icm-tooltip-action {
+  color: #81d4fa;
+  font-weight: 600;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+/* 5. ICM Control Button in YouTube Player Controls (Right Bar) */
+.ytp-button.icm-control-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  cursor: pointer;
+  position: relative;
+  font-family: "Roboto", sans-serif;
+  user-select: none;
+}
+
+.icm-badge-pill {
+  background: linear-gradient(135deg, #d4af37, #ffb300);
+  color: #121212;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ytp-button.icm-control-button:hover .icm-badge-pill {
+  filter: brightness(1.15);
+  transform: scale(1.05);
+}
+
+/* 6. Concert Structure Table of Contents Drawer */
+.icm-legend-drawer {
+  position: absolute;
+  right: 12px;
+  bottom: 60px;
+  width: 320px;
+  max-height: 420px;
+  background: rgba(18, 18, 22, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.85);
+  z-index: 999;
+  font-family: "Roboto", sans-serif;
+  color: #f1f1f1;
+  overflow-y: auto;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icm-legend-drawer.icm-hidden {
+  display: none !important;
+}
+
+.icm-legend-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 8px;
+}
+
+.icm-legend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.icm-legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.icm-legend-item.icm-is-micro {
+  padding-left: 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.icm-legend-item:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateX(3px);
+}
+
+.icm-legend-item.icm-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-left: 3px solid #ffb300;
+}
+
+.icm-legend-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.icm-tooltip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.icm-legend-time {
+  font-size: 11px;
+  color: #aaaaaa;
+}
+
+/* 7. GPU Processing Status Badge (#icm-status-badge) */
+#icm-status-badge {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  margin-bottom: 6px;
+  background: rgba(18, 18, 26, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 179, 0, 0.5);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  z-index: 50;
+  font-family: "Roboto", "YouTube Noto", sans-serif;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  animation: icm-pulse-glow 2.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes icm-pulse-glow {
+  0% {
+    border-color: rgba(255, 179, 0, 0.35);
+    box-shadow: 0 4px 16px rgba(255, 179, 0, 0.2);
+  }
+  50% {
+    border-color: rgba(255, 179, 0, 0.85);
+    box-shadow: 0 4px 24px rgba(255, 179, 0, 0.45);
+  }
+  100% {
+    border-color: rgba(255, 179, 0, 0.35);
+    box-shadow: 0 4px 16px rgba(255, 179, 0, 0.2);
+  }
+}
+
+.icm-status-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffb300;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.icm-status-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 179, 0, 0.3);
+  border-top-color: #ffb300;
+  border-radius: 50%;
+  animation: icm-spin 0.8s linear infinite;
+}
+
+@keyframes icm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

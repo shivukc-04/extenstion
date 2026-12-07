@@ -1,0 +1,23 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & temp test outputs
+*.log
+
+# Generated/downloaded audio and separated stems
+backend/downloads/
+backend/stems/
+*.wav
