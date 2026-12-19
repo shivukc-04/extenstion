@@ -2,6 +2,8 @@
 setlocal
 title ICM Segments Backend Server (Port 8000)
 cd /d "%~dp0"
+set "HOST=127.0.0.1"
+set "PORT=8000"
 echo ======================================================================
 echo Starting Indian Classical Music (ICM) API Server on http://localhost:8000
 echo ======================================================================

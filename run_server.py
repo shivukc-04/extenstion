@@ -4,6 +4,7 @@ Can be executed from any directory without ModuleNotFoundError.
 """
 
 import sys
+import os
 from pathlib import Path
 
 # Add project root to sys.path so 'backend' package is always resolvable
@@ -14,11 +15,14 @@ if str(ROOT_DIR) not in sys.path:
 import uvicorn
 
 if __name__ == "__main__":
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "8000"))
     print(f"Starting ICM Segments Server from root: {ROOT_DIR}")
+    print(f"Starting ICM Segments API at http://{host}:{port}")
     uvicorn.run(
         "backend.api.main:app",
-        host="127.0.0.1",
-        port=8000,
+        host=host,
+        port=port,
         app_dir=str(ROOT_DIR),
         reload=False,
     )

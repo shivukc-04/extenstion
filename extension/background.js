@@ -1,21 +1,14 @@
 /**
  * Background Service Worker (Manifest V3)
  *
- * Direct API Gateway - strictly no caching in chrome.storage, localStorage, or memory.
- * Guarantees every video navigation triggers a fresh GET fetch to the localhost FastAPI backend.
+ * Direct API Gateway - caches processed segments locally in chrome.storage.local.
+ * On cache misses or stale API entries, fetches the FastAPI backend.
  * On 404, coordinates POST /v1/process to trigger local GPU analysis.
  */
 
+// TODO: Replace with production HTTPS server URL before Chrome Web Store upload
 const API_BASE_URL = "http://localhost:8000";
-
-// Clear any stale cached data from previous extension sessions
-try {
-  chrome.storage.local.clear(() => {
-    console.log("[Background] Cleared legacy chrome.storage cache.");
-  });
-} catch (e) {
-  // Ignored if storage API is restricted
-}
+const CACHE_PREFIX = "icm_segments:";
 
 /**
  * Directly fetches genuine ML segments for a video from the FastAPI backend.
@@ -25,6 +18,17 @@ try {
  * @returns {Promise<any>}
  */
 async function fetchDirectSegments(videoId) {
+  const cacheKey = `${CACHE_PREFIX}${videoId}`;
+  try {
+    const cached = await chrome.storage.local.get(cacheKey);
+    if (cached[cacheKey]?.segments) {
+      console.log(`[Background] Returning locally cached segments for ${videoId}`);
+      return cached[cacheKey];
+    }
+  } catch (e) {
+    console.warn("[Background] Could not read local segment cache:", e);
+  }
+
   const targetUrl = `${API_BASE_URL}/v1/segments/${encodeURIComponent(videoId)}`;
   console.log(`[Background] Direct GET request -> ${targetUrl}`);
 
@@ -52,6 +56,11 @@ async function fetchDirectSegments(videoId) {
   }
 
   const payload = await response.json();
+  try {
+    await chrome.storage.local.set({ [cacheKey]: payload });
+  } catch (e) {
+    console.warn("[Background] Could not write local segment cache:", e);
+  }
   console.log(`[Background] Received fresh payload for ${videoId}:`, payload);
   return payload;
 }
@@ -94,6 +103,12 @@ async function triggerBackendProcessing(videoId, url) {
   }
 
   const payload = await response.json();
+  const cacheKey = `${CACHE_PREFIX}${videoId}`;
+  try {
+    await chrome.storage.local.set({ [cacheKey]: payload });
+  } catch (e) {
+    console.warn("[Background] Could not cache processed segments:", e);
+  }
   console.log(`[Background] Successfully processed ${videoId}:`, payload);
   return payload;
 }

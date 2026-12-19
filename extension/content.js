@@ -6,7 +6,7 @@
  * - Dedicated Track: Inserts #icm-bookmark-track directly above the progress bar
  * - Color-coded Cards: Deep Gold (ALAP), Steel Blue (BANDISH), Crimson (TAAN), etc.
  * - Interactive: Tooltip with descriptions, click-to-seek, responsive text truncation
- * - Zero Client Caching: Direct fetch on every video navigation
+ * - Local Caching: Retrieved bookmarks may be cached in chrome.storage.local
  * - Auto-Trigger: On 404, immediately triggers POST /v1/process with status badge
  */
 

@@ -3,11 +3,13 @@ SQLite Database Layer for Storing and Serving Real ICM Segments.
 """
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DB_PATH = Path(__file__).resolve().parent / "segments.db"
+_default_db_path = Path(__file__).resolve().parent / "segments.db"
+DB_PATH = Path(os.getenv("DB_PATH", str(_default_db_path))).expanduser().resolve()
 ANALYSIS_VERSION = 2
 
 

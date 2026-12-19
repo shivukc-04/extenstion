@@ -1,0 +1,14 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.pyc
+extension/
+stems/
+backend/stems/
+backend/downloads/
+*.wav
+*.mp3
+*.m4a
+segments.db
+.env

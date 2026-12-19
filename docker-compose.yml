@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      DB_PATH: /app/data/segments.db
+      STEMS_DIR: /app/data/stems
+      DOWNLOADS_DIR: /app/data/downloads
+    volumes:
+      - segments_data:/app/data
+      - torch_cache:/root/.cache/torch
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  segments_data:
+  torch_cache:

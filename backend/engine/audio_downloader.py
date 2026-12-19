@@ -16,7 +16,12 @@ import yt_dlp
 
 logger = logging.getLogger(__name__)
 
-DOWNLOADS_DIR = Path(__file__).resolve().parent.parent / "downloads"
+DOWNLOADS_DIR = Path(
+    os.getenv(
+        "DOWNLOADS_DIR",
+        str(Path(__file__).resolve().parent.parent / "downloads"),
+    )
+).expanduser().resolve()
 
 
 def get_youtube_url(video_id: str, explicit_url: Optional[str] = None) -> str:

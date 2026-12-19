@@ -95,8 +95,13 @@ class StemProcessor:
 
         track_stem = p.stem
 
-        # Default destination folder in workspace backend/stems
-        default_workspace_stems = Path(__file__).resolve().parent.parent / "stems"
+        # Default destination is configurable; Docker uses /app/data/stems.
+        default_workspace_stems = Path(
+            os.getenv(
+                "STEMS_DIR",
+                str(Path(__file__).resolve().parent.parent / "stems"),
+            )
+        ).expanduser().resolve()
         target_dir = Path(output_dir).resolve() if output_dir else default_workspace_stems
 
         # Check existing cached stems in various standard locations
@@ -105,8 +110,6 @@ class StemProcessor:
             target_dir / track_stem,
             default_workspace_stems / "htdemucs" / track_stem,
             default_workspace_stems / track_stem,
-            Path(r"C:\Users\shivu\Desktop\autobookmark\fresh_separated_stems\htdemucs") / track_stem,
-            Path(r"C:\Users\shivu\Desktop\autobookmark\separated_stems\htdemucs") / track_stem,
         ]
 
         if not force:
@@ -133,9 +136,7 @@ class StemProcessor:
         # Check for demucs executable
         demucs_bin = shutil.which("demucs")
         if not demucs_bin:
-            known_demucs_path = Path(r"C:\Users\shivu\Desktop\autobookmark\audio_env\Scripts\demucs.exe")
-            if known_demucs_path.exists():
-                demucs_bin = str(known_demucs_path)
+            demucs_bin = None
 
         # Detect CUDA capability and GPU device name
         device = "cpu"
